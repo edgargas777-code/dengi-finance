@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>DENGI — Твои деньги. Твои решения.</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:#f4f7ff;font-family:Arial,sans-serif}
+.container{max-width:1100px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid #202b40;padding:15px 0 25px}
+.logo{font-size:30px;font-weight:900;letter-spacing:2px}
+.logo span{color:#168cff}
+.slogan{font-size:11px;color:#8291a9;letter-spacing:1.5px}
+h1{font-size:38px;margin:35px 0 10px}
+h2{font-size:19px;margin:0 0 20px}
+.muted{color:#8493aa;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:25px 0}
+.card{background:#111b2c;border:1px solid #24334c;border-radius:17px;padding:23px;margin-bottom:18px}
+.label{font-size:13px;color:#91a1b9}
+.amount{font-size:35px;font-weight:800;margin:12px 0}
+.blue{color:#299aff}
+.stats{display:flex;justify-content:space-between;gap:15px;margin-top:25px}
+.green{color:#35d49a}.red{color:#ff7182}
+input,select{width:100%;padding:13px;margin:8px 0 16px;background:#091322;border:1px solid #30415d;border-radius:9px;color:white;font-size:15px}
+button{border:0;border-radius:9px;padding:13px 17px;font-weight:bold;cursor:pointer}
+.primary{background:#168cff;color:white}
+.secondary{background:#1c2b43;color:white}
+button:hover{opacity:.85}
+form{margin-top:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.operation{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #26334a}
+.operation small{display:block;color:#8493aa;margin-top:5px}
+.delete{background:#26334a;color:#ff8793;padding:8px 11px}
+.goal{background:#0b1525;padding:14px;border-radius:10px;margin:12px 0}
+.progress{height:8px;background:#26344b;border-radius:8px;margin:12px 0}
+.progress div{height:8px;background:#168cff;border-radius:8px}
+.goal button{margin-top:8px}
+.full{width:100%}
+footer{text-align:center;color:#71819b;font-size:12px;padding:25px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:30px}.container{padding:16px}.amount{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="logo">DENGI<span>.</span></div>
+  <div class="slogan">ТВОИ ДЕНЬГИ. ТВОИ РЕШЕНИЯ.</div>
+</header>
+
+<main>
+<h1>Деньги под контролем.</h1>
+<p class="muted">Управляй личным и семейным бюджетом. Планируй расходы. Достигай целей.</p>
+
+<div class="grid">
+  <section class="card">
+    <div class="label">ТЕКУЩИЙ БАЛАНС</div>
+    <div class="amount" id="balance">0 ₽</div>
+    <div class="stats">
+      <div><div class="label">Доходы</div><strong class="green" id="income">0 ₽</strong></div>
+      <div><div class="label">Расходы</div><strong class="red" id="expenses">0 ₽</strong></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="label">СКОЛЬКО МОЖНО ТРАТИТЬ В ДЕНЬ?</div>
+    <div class="amount blue" id="daily">—</div>
+    <p class="muted" id="dailyInfo">Укажи дату следующего дохода.</p>
+    <label class="label">Дата следующего дохода</label>
+    <input type="date" id="payday">
+  </section>
+</div>
+
+<div class="grid">
+<section class="card">
+<h2>＋ Новая операция</h2>
+<form id="operationForm">
+  <label class="label">Тип операции</label>
+  <select id="type">
+    <option value="expense">Расход</option>
+    <option value="income">Доход</option>
+  </select>
+  <label class="label">Сумма, ₽</label>
+  <input type="number" id="amount" min="1" placeholder="Например, 1500" required>
+  <label class="label">Категория</label>
+  <select id="category">
+    <option>Продукты</option>
+    <option>Дом и коммунальные</option>
+    <option>Транспорт</option>
+    <option>Покупки</option>
+    <option>Развлечения</option>
+    <option>Здоровье</option>
+    <option>Зарплата</option>
+    <option>Другое</option>
+  </select>
+  <label class="label">Комментарий</label>
+  <input id="note" placeholder="Необязательно">
+  <button class="primary full" type="submit">Добавить операцию</button>
+</form>
+</section>
+
+<section class="card">
+<h2>История операций</h2>
+<div id="history"><p class="muted">Пока операций нет.</p></div>
+</section>
+</div>
+
+<section class="card">
+<h2>🎯 Мои цели накоплений</h2>
+<form id="goalForm">
+  <div class="row">
+    <input id="goalName" placeholder="Название цели" required>
+    <input id="goalTarget" type="number" min="1" placeholder="Сумма цели, ₽" required>
+  </div>
+  <button class="primary" type="submit">Создать цель</button>
+</form>
+<div id="goals"></div>
+</section>
+</main>
+
+<footer>DENGI © 2026 · Первая версия сервиса</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let data = JSON.parse(localStorage.getItem('dengi_data') || '{"operations":[],"goals":[],"payday":""}');
+const money = n => new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(n) + ' ₽';
+
+function save(){
+  localStorage.setItem('dengi_data',JSON.stringify(data));
+  render();
+}
+
+function render(){
+  const income = data.operations.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0);
+  const expenses = data.operations.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);
+  const balance = income-expenses;
+
+  $('balance').textContent=money(balance);
+  $('income').textContent=money(income);
+  $('expenses').textContent=money(expenses);
+  $('payday').value=data.payday||'';
+
+  if(data.payday){
+    const today=new Date();
+    today.setHours(0,0,0,0);
+    const target=new Date(data.payday+'T00:00:00');
+    const days=Math.max(1,Math.ceil((target-today)/86400000));
+    if(target<today){
+      $('daily').textContent='—';
+      $('dailyInfo').textContent='Дата дохода уже прошла. Укажи новую дату.';
+    }else{
+      $('daily').textContent=money(Math.max(0,balance)/days);
+      $('dailyInfo').textContent='Ориентир на '+days+' дн. до следующего дохода.';
+    }
+  }else{
+    $('daily').textContent='—';
+    $('dailyInfo').textContent='Укажи дату следующего дохода.';
+  }
+
+  $('history').innerHTML=data.operations.length
+    ? data.operations.slice().reverse().map(x=>`
+      <div class="operation">
+        <div>${x.category}<small>${x.note||'Операция'} · ${x.date}</small></div>
+        <strong class="${x.type==='income'?'green':'red'}">${x.type==='income'?'+':'−'}${money(x.amount)}</strong>
+        <button class="delete" onclick="removeOperation('${x.id}')">×</button>
+      </div>`).join('')
+    : '<p class="muted">Пока операций нет.</p>';
+
+  $('goals').innerHTML=data.goals.map(g=>{
+    const percent=Math.min(100,Math.round(g.saved/g.target*100));
+    return `<div class="goal">
+      <strong>${escapeHtml(g.name)}</strong>
+      <p class="muted">${money(g.saved)} из ${money(g.target)} · ${percent}%</p>
+      <div class="progress"><div style="width:${percent}%"></div></div>
+      <button class="secondary" onclick="addToGoal('${g.id}')">＋ Пополнить</button>
+      <button class="delete" onclick="removeGoal('${g.id}')">Удалить</button>
+    </div>`;
+  }).join('') || '<p class="muted">Пока целей нет. Создай первую!</p>';
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+$('operationForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const amount=Number($('amount').value);
+  if(!Number.isFinite(amount)||amount<=0)return;
+  data.operations.push({
+    id:Date.now().toString(),
+    type:$('type').value,
+    amount,
+    category:$('category').value,
+    note:$('note').value.trim(),
+    date:new Date().toLocaleDateString('ru-RU')
+  });
+  e.target.reset();
+  save();
+});
+
+$('payday').addEventListener('change',e=>{
+  data.payday=e.target.value;
+  save();
+});
+
+function removeOperation(id){
+  data.operations=data.operations.filter(x=>x.id!==id);
+  save();
+}
+
+$('goalForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const target=Number($('goalTarget').value);
+  if(!Number.isFinite(target)||target<=0)return;
+  data.goals.push({
+    id:Date.now().toString(),
+    name:$('goalName').value.trim(),
+    target,
+    saved:0
+  });
+  e.target.reset();
+  save();
+});
+
+function addToGoal(id){
+  const goal=data.goals.find(x=>x.id===id);
+  if(!goal)return;
+  const amount=Number(prompt('Сколько добавить к цели?'));
+  if(Number.isFinite(amount)&&amount>0){
+    goal.saved+=amount;
+    save();
+  }
+}
+
+function removeGoal(id){
+  data.goals=data.goals.filter(x=>x.id!==id);
+  save();
+}
+
+render();
+</script>
+</body>
+</html>
